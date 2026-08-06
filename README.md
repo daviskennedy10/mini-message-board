@@ -1,0 +1,1 @@
+A lightweight, full-stack web application built with Node.js, Express, and EJS. Allows users to submit messages through a dynamic form, view a live message feed on the home page, and open individual detail pages for each post using route parameters.
