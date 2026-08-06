@@ -1,0 +1,42 @@
+const { Router } = require("express")
+const indexRouter = Router()
+
+const messages = [
+    {
+    text: "Hi there!",
+    user: "Amando",
+    added: new Date()
+  },
+  {
+    text: "Hello World!",
+    user: "Charles",
+    added: new Date()
+  }
+]
+indexRouter.get('/', (req,res) => {
+    res.render("index", { title: "Mini messageboard", messages: messages})
+})
+
+indexRouter.get('/new', (req,res) => {
+    res.render("form")
+})
+indexRouter.post('/new', (req,res) => {
+    const text = req.body.messageText
+    const name = req.body.messageUser
+
+    const newMessage = {
+        text: text,
+        user: name,
+        added: new Date()
+    }
+    messages.push(newMessage)
+    res.redirect('/')
+})
+
+indexRouter.get('/message/:id', (req,res) =>{
+    const messageId = req.params.id
+    const message = messages[messageId]
+
+    res.render("messageDetail", { title: 'Details', message: message })
+})
+module.exports = indexRouter
